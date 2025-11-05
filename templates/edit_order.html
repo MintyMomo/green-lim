@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Order - {{ order.order_number }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1><i class="fas fa-edit"></i> Order: {{ order.order_number }}</h1>
+                <p class="text-muted mb-0">Client: {{ order.client.farm_name }} ({{ order.client.license_number }})</p>
+            </div>
+            <div>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <button class="btn btn-success" onclick="exportAllSamples()">
+                    <i class="fas fa-download"></i> Export All
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Status Card -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h6 class="mb-2">Order Information</h6>
+                        <p class="mb-1"><strong>Status:</strong> 
+                            <span class="badge bg-{{ 'success' if order.status == 'completed' else 'warning' }}">
+                                {{ order.status.title() }}
+                            </span>
+                        </p>
+                        <p class="mb-1"><strong>Created:</strong> {{ order.created_at.strftime('%m/%d/%Y %H:%M') }}</p>
+                        <p class="mb-0"><strong>Samples:</strong> {{ order.samples|length }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="mb-2">Client Information</h6>
+                        <p class="mb-1"><strong>Farm:</strong> {{ order.client.farm_name }}</p>
+                        <p class="mb-1"><strong>License:</strong> {{ order.client.license_number }}</p>
+                        <p class="mb-0"><strong>Phone:</strong> {{ order.client.phone }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Sample Form -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-plus-circle"></i> Add New Sample
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_sample', order_id=order.id) }}" id="addSampleForm">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label for="sample_name" class="form-label">Sample Name *</label>
+                                <input type="text" class="form-control" id="sample_name" name="sample_name" required
+                                       placeholder="e.g., Blue Dream - Batch A">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label for="sample_type" class="form-label">Sample Type *</label>
+                                <select class="form-select" id="sample_type" name="sample_type" required>
+                                    <option value="">Select type...</option>
+                                    <option value="Flower">Flower</option>
+                                    <option value="Trim">Trim</option>
+                                    <option value="Concentrate">Concentrate</option>
+                                    <option value="Edible">Edible</option>
+                                    <option value="Tincture">Tincture</option>
+                                    <option value="Topical">Topical</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label for="sample_date" class="form-label">Sample Date *</label>
+                                <input type="date" class="form-control" id="sample_date" name="sample_date" required>
+                            </div>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-plus"></i> Add Sample
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Samples List -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-vial"></i> Samples ({{ order.samples|length }})
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if order.samples %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Sample Name</th>
+                                    <th>Sample ID</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Tests</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for sample in order.samples %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ sample.sample_name }}</strong>
+                                        <br>
+                                        <small class="text-muted">ID: {{ sample.inventory_external_identifier }}</small>
+                                    </td>
+                                    <td>
+                                        <code>{{ sample.sample_id }}</code>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">{{ sample.sample_type }}</span>
+                                    </td>
+                                    <td>{{ sample.sample_date.strftime('%m/%d/%Y') }}</td>
+                                    <td>
+                                        <span class="badge bg-primary">{{ sample.test_results|length }}</span>
+                                        {% if sample.test_results %}
+                                            <br>
+                                            <small class="text-muted">
+                                                {% set test_types = sample.test_results|map(attribute='test_type')|unique|list %}
+                                                {% for test_type in test_types %}
+                                                    {{ test_type }}{% if not loop.last %}, {% endif %}
+                                                {% endfor %}
+                                            </small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if sample.test_results %}
+                                            {% set completed = sample.test_results|selectattr('test_value')|list|length %}
+                                            {% set total = sample.test_results|length %}
+                                            {% if completed == total %}
+                                                <span class="badge bg-success">Complete</span>
+                                            {% elif completed > 0 %}
+                                                <span class="badge bg-warning">{{ completed }}/{{ total }}</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Not Started</span>
+                                            {% endif %}
+                                        {% else %}
+                                            <span class="badge bg-secondary">No Tests</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button class="btn btn-outline-primary" 
+                                                    onclick="selectTests({{ sample.id }})" title="Select Tests">
+                                                <i class="fas fa-clipboard-check"></i>
+                                            </button>
+                                            {% if sample.test_results %}
+                                            <button class="btn btn-outline-info" 
+                                                    onclick="editResults({{ sample.id }})" title="Edit Results">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            {% endif %}
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-success dropdown-toggle" 
+                                                        type="button" data-bs-toggle="dropdown" title="Downloads">
+                                                    <i class="fas fa-download"></i>
+                                                </button>
+                                                <ul class="dropdown-menu">
+                                                    <li><a class="dropdown-item" href="#"
+                                                           onclick="downloadJson({{ sample.id }})">
+                                                        <i class="fas fa-file-code"></i> JSON
+                                                    </a></li>
+                                                    <li><a class="dropdown-item" href="#"
+                                                           onclick="downloadCsv({{ sample.id }})">
+                                                        <i class="fas fa-file-csv"></i> CSV
+                                                    </a></li>
+                                                    <li><a class="dropdown-item" href="#"
+                                                           onclick="downloadCoa({{ sample.id }})">
+                                                        <i class="fas fa-file-pdf"></i> COA
+                                                    </a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-vial fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No samples yet</h5>
+                        <p class="text-muted">Add samples to this order to begin testing.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Test Selection Modal -->
+<div class="modal fade" id="testSelectionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Test Panels</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="testSelectionContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveSelectedTests()">Save Tests</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Set today's date as default for sample date
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('sample_date').value = today;
+});
+
+function selectTests(sampleId) {
+    // Load test panels dynamically via AJAX
+    fetch(`/samples/${sampleId}/set_tests`)
+        .then(response => response.text())
+        .then(html => {
+            // For now, we'll create the content dynamically
+            const testPanels = {{ test_panels|tojson }};
+            let content = '<form id="testSelectionForm">';
+            content += '<p>Select the test panels you want to include:</p>';
+            
+            testPanels.forEach((panel, index) => {
+                const testCount = panel.metrics.length;
+                content += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" value="${panel.test_type}" 
+                               id="panel_${index}" name="test_panels">
+                        <label class="form-check-label" for="panel_${index}">
+                            <strong>${panel.test_type}</strong> 
+                            <span class="badge bg-info">${testCount} tests</span>
+                        </label>
+                    </div>
+                    <div class="ms-4 mb-3">
+                        <small class="text-muted">
+                            Tests: ${panel.metrics.slice(0, 5).map(m => m.name).join(', ')}
+                            ${panel.metrics.length > 5 ? '...' : ''}
+                        </small>
+                    </div>
+                `;
+            });
+            
+            content += '</form>';
+            document.getElementById('testSelectionContent').innerHTML = content;
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('testSelectionModal'));
+            modal.show();
+            
+            // Store sample ID for later use
+            window.currentSampleId = sampleId;
+        })
+        .catch(error => {
+            console.error('Error loading test panels:', error);
+            alert('Error loading test panels');
+        });
+}
+
+function saveSelectedTests() {
+    const form = document.getElementById('testSelectionForm');
+    const formData = new FormData(form);
+    
+    fetch(`/samples/${window.currentSampleId}/set_tests`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            location.reload();
+        } else {
+            throw new Error('Failed to save tests');
+        }
+    })
+    .catch(error => {
+        console.error('Error saving tests:', error);
+        alert('Error saving test selection');
+    });
+}
+
+function editResults(sampleId) {
+    window.location.href = `/samples/${sampleId}/edit_results`;
+}
+
+function downloadJson(sampleId) {
+    window.location.href = `/samples/${sampleId}/download/json`;
+}
+
+function downloadCsv(sampleId) {
+    window.location.href = `/samples/${sampleId}/download/csv`;
+}
+
+function downloadCoa(sampleId) {
+    window.location.href = `/samples/${sampleId}/download/coa`;
+}
+
+function exportAllSamples() {
+    // This would export all samples in the order
+    alert('Export all samples feature coming soon!');
+}
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

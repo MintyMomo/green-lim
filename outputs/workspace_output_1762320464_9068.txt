@@ -1,0 +1,18 @@
+Creator:         Adobe InDesign 19.3 (Windows)
+Producer:        Adobe PDF Library 17.0
+CreationDate:    Tue Jan 28 22:50:08 2025 UTC
+ModDate:         Mon Nov  3 00:14:42 2025 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            AcroForm
+JavaScript:      yes
+Pages:           2
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       1882101 bytes
+Optimized:       no
+PDF version:     1.6

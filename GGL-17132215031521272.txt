@@ -1,0 +1,126 @@
+           SOURCE INFORMATION
+ ORIGINATION:                         SUBX                                                       Certificate of Analysis
+ LICENSE:                         412111                                               Laboratory license: #0012 | (509) 981-2266 | 124 E. Rowan Spokane, WA
+ ADDRESS:     1419 Whitehorn St., Ferndale, WA
+                                        98248                                                                  www.greengrowerlabs.com
+ SAMPLE NAME: Apples & Bananas
+ TYPE: Hydrocarbon Concentrate                                                 Sample ID:        17132215031521272
+ CATEGORY:          EndProduct
+ SAMPLE DATE:                                10/30/2025
+
+               TESTING SUMMARY                                             POTENCY
+ DATE RECIEVED:                             10/30/2025
+ QTY RECIEVED(g):                                                     3
+                                                                                                                    Analyte                  Mass ( % )              Mass ( Mg / g)
+ DATE REPORTED:                                11/2/2025
+                                                                                                                Δ9-THC                                  61                      610
+ PESTICIDES:                                                  PASS
+                                                                                                                THCa                                    16                160.00
+ MYCOTOXINS:                                                  PASS
+                                                                                                                Total THC                               75                      750
+                                                                                   78                           CBD                                  0.87                       8.70
+                                                                                                                CBDA                                   0.2                      2.00
+                                                                                    Total
+                                                                                 Cannabinoids                   Total CBD                            1.05                   10.45
+                                                                                                                               *Total cannabinoids : Sum of analytes mass (%)
+
+
+
+           COMMENT/NOTES:
+
+                                                                           RESIDUAL RESULTS
+
+                                                                             Analyte            LIMIT (PPM)   MASS (PPM)           Analyte                LIMIT (PPM)       Mass (PPM)
+
+                                                                             Propane         5000                 < 304       ND Hexanes                     290                      < 61    ND
+
+           ANALYTICAL METHODS                                                Butanes         5000                 < 152       ND Benzene                     2                     < 1.5      ND
+
+                                                                             Cyclohexane     3880                 < 304       ND Ethyl-Acetate               5000                  < 304      ND
+» WATER ACTIVITY: ROTRONIC METER
+» PESTICIDES & MYCOTOXINS: LC-MS / MS
+                                                                             Methanol        3000                 < 304       ND Chloroform                  2                        < 1.5   ND
+
+
+» MICROBIALS: RT-qPCR & 3M PERIFILM                                          Pentanes        5000                 < 101       ND Heptane                     5000                     < 34    ND
+
+
+» POTENCY: HPLC UV-VIS DETECTOR                                              Acetone         5000                 < 304       ND Toluene                     890                   < 304      ND
+
+
+» HEAVY METALS: ICP-MS                                                       Isopropanol     5000                 < 304       ND Xylenes                     2200                     < 76    ND
+
+                                                                                                                                                                                              ND
+» RESIDUAL SOLVENTS: GC-MS                                                   Dichloromethane 600                  < 304       ND Ethanol                     5000                  < 304
+
+
+
+
+  This product has been tested by Green Grower
+ Labs using validated testing methodologies and
+ a quality system as required by state law. Values
+reported relate only to the product tested. Green
+ Grower Labs makes no claims as to the efficacy,
+safety or other risks associated with any detected
+    or non-detected levels of any compounds
+   reported herein. This Certificate shall not be
+  reproduced except in full, without the written
+          approval of Green Grower Labs.
+
+Flower samples are separated for the required field of testing,
+   then homogenized before testing using liquid nitrogen.
+
+ Numerical values may exhibit minor differences as a result of rounding.
+
+
+
+
+                                                                                                                                                               GGL Page 1 of 2
+                                                                       Certificate of Analysis
+                                                       Laboratory license: #0012 | (509) 981-2266 | 124 E. Rowan Spokane, WA
+                                                                               www.greengrowerlabs.com
+
+
+                                         Sample ID:                    17132215031521272
+
+PESTICIDES & MYCOTOXINS
+  Analyte                       Limit(PPM) MASS (PPM)                                                          Limit(PPM) MASS (PPM)                                                     Limit(PPM) MASS (PPM)
+
+
+  Total Abamectine                 0.5      < 0.38                     ND           Dimethoate                0.20            < 0.15                           ND   Naled                  0.50     < 0.38         ND
+  Acephate                        0.4       < 0.30                     ND           Ethoprophos               0.20            < 0.15                           ND   Oxamyl                 1.0      < 0.75         ND
+  Acequinocyl                     2.0       < 1.5                      ND           Etofenprox                0.40            < 0.30                           ND   Paclobutrazol          0.40     < 0.30         ND
+  Acetamiprid                     0.2       < 0.15                     ND           Etoxazole                 0.20            < 0.15                           ND   Permethrins a          0.20     < 0.15         ND
+  Aldicarb                        0.40      < 0.30                     ND           Fenoxycarb                0.20            < 0.15                           ND   Phosmet                0.20     < 0.15         ND
+  Azoxystrobin                    0.20      < 0.15                     ND
+                                                                                    Fenpyroximate             0.40            < 0.30                           ND   Piperonyl butoxide     0.20 < 1.5              ND
+  Bifenazate                      0.20      < 0.15                     ND           Fipronil                  0.40            < 0.30                           ND   Prallethrin            0.20     < 0.15         ND
+  Bifenthrin                      0.20      < 0.15                     ND           Flonicamid                1.0             < 0.75                           ND   Propiconazole          0.40     < 0.30         ND
+  Boscalid                        0.40      < 0.30                     ND           Fludioxonil               0.40            < 0.30                           ND   Propoxur               0.20     < 0.15         ND
+  Carbaryl                        0.20      < 0.15                     ND           Hexythiazox               1.0             < 0.75                           ND   Pyrethrins b           1.0      < 0.75         ND
+  Carbofuran                      0.20      < 0.15                     ND           Imazalil                  0.20            < 0.15                           ND   Pyridaben              0.20     < 0.15         ND
+  Chlorantraniliprole             0.20      < 0.15                     ND           Imidacloprid              0.40            < 0.30                           ND   Spinosad c             0.20     < 0.15         ND
+  Chlorfenapyr                    1.0       < 0.75                     ND           Kresoxim-methyl           0.40            < 0.30                           ND   Spiromesifen           0.20     < 0.15         ND
+  Chlorpyrifos                    0.20      < 0.15                     ND            Malathion                0.20            < 0.15                           ND   Spirotetramat          0.20     < 0.15         ND
+  Clofentezine                    0.20      < 0.15                     ND            Metalaxyl                0.20            < 0.15                           ND   Spiroxamine            0.40     < 0.30         ND
+  Cyfluthrin                      1.0       < 0.75                     ND            Methiocarb               0.20            < 0.15                           ND   Tebuconazole           0.40     < 0.30         ND
+  Cypermethrin                    1.0       < 0.75                     ND            Methomyl                 0.40            < 0.30                           ND   Thiacloprid            0.20     < 0.15         ND
+  Daminozide                      1.0       < 0.75                     ND            Methyl parathion         0.20            < 0.15                           ND   Thiamethoxam           0.20     < 0.15         ND
+  DDVP (Dichlorvos)               0.10      < 0.075                    ND            MGK-264                  0.20            < 0.15                           ND   Trifloxystrobin        0.20     < 0.15         ND
+  Diazinon                        0.20                                               Myclobutanil             0.20                                             ND   Total Aflatoxins       20 ppb    < 15          ND
+                                            < 0.15                     ND                                                     < 0.15
+
+                                                                                                         a Sum of Isomers: cis-Permethrin & trans-Permethrin
+                                                                                                                                                                    Ochratoxin A           20 ppb    < 15          ND
+                                                                                                         b Sum of Isomers: Pyrethrin I & Pyrethrin II
+  If a sample result shows a pesticide as detected and a numerical result as less than (example <0.02
+                                                                                                         c Sum of Isomers: Spinosyn A & Spinosyn D
+  ppm), this indicates the pesticide was detected, but not at a level that can be accurately measured.
+                                                                                                         d Sum of Aflatoxin ( B1, B2, G1, G2 )
+                                          ND = Not Detected                                              e Sum of Abamectin ( B1a, B1b )
+
+
+
+
+                                                                                                                                                                                                 GGL Page 2 of 2
+

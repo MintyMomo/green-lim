@@ -1,0 +1,24 @@
+Test Panel 0: cannabinoids
+Number of tests: 7
+Sample metric keys: ['id', 'name', 'analyte_type', 'qom', 'uom', 'status']
+---
+Test Panel 1: microbial assay
+Number of tests: 3
+Sample metric keys: ['id', 'name', 'analyte_type', 'qom', 'uom', 'status']
+---
+Test Panel 2: mycotoxin assay
+Number of tests: 2
+Sample metric keys: ['id', 'name', 'analyte_type', 'qom', 'uom', 'status']
+---
+Test Panel 3: solvent
+Number of tests: 16
+Sample metric keys: ['id', 'name', 'analyte_type', 'qom', 'uom', 'status']
+---
+Test Panel 4: pesticide assay
+Number of tests: 57
+Sample metric keys: ['id', 'name', 'analyte_type', 'qom', 'uom', 'status']
+---
+Test Panel 5: heavy metal assay
+Number of tests: 6
+Sample metric keys: ['id', 'name', 'analyte_type', 'qom', 'uom', 'status']
+---

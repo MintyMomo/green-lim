@@ -1,0 +1,2 @@
+-rw-r--r-- 1 root root 12133 Nov  5 05:27 GGL-17132215031521272.txt
+-rw-r--r-- 1 root root  4360 Nov  5 05:27 GGL-17132215031521272_raw.txt

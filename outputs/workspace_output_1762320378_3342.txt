@@ -1,0 +1,5 @@
+LicenseNumber,InventoryExternalIdentifier,LabLicenseNumber,LabTestStatus,TestName,TestDate,TestValue,ExternalIdentifier,CreatedBy,CreatedDate,UpdatedBy,UpdatedDate,Operation,ErrorMessage
+416392,GF41639200093456,3242088918,PASS,Potency - delta-9-THC (mg/g),6/13/2025,59,LR.WAM.GF41639200093456.001,GGL,6/13/2025,,,INSERT,Invalid InventoryExternalIdentifier
+416392,GF41639200093456,3242088918,PASS,Potency - delta-9-THCA (mg/g),6/13/2025,430,LR.WAM.GF41639200093456.002,GGL,6/13/2025,,,INSERT,Invalid InventoryExternalIdentifier
+416392,GF41639200093456,3242088918,PASS,Potency - CBD (mg/g),6/13/2025,7.7,LR.WAM.GF41639200093456.003,GGL,6/13/2025,,,INSERT,Invalid InventoryExternalIdentifier
+416392,GF41639200093456,3242088918,PASS,Potency - CBDA (mg/g),6/13/2025,1.1,LR.WAM.GF41639200093456.004,GGL,6/13/2025,,,INSERT,Invalid InventoryExternalIdentifier

@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}New Order - Lab Test Ordering System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-plus-circle"></i> Create New Order</h1>
+            <div>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-shopping-cart"></i> Order Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="orderForm">
+                    <div class="mb-4">
+                        <label for="client_id" class="form-label">
+                            <i class="fas fa-user"></i> Select Client *
+                        </label>
+                        <select class="form-select form-select-lg" id="client_id" name="client_id" required>
+                            <option value="">Choose a client...</option>
+                            {% for client in clients %}
+                            <option value="{{ client.id }}">{{ client.farm_name }} - {{ client.license_number }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Select the client for this order. If the client is not listed, 
+                            <a href="{{ url_for('add_client') }}">add a new client first</a>.</div>
+                        <div class="invalid-feedback">
+                            Please select a client.
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle"></i> Order Information</h6>
+                        <p class="mb-0">
+                            After creating the order, you will be able to:
+                        </p>
+                        <ul class="mb-0 mt-2">
+                            <li>Add multiple samples to the order</li>
+                            <li>Select test panels for each sample</li>
+                            <li>Enter test results and values</li>
+                            <li>Generate JSON, CSV, and COA documents</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus"></i> Create Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Quick Add Client Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-user-plus"></i> Quick Add Client
+                </h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">Need to add a new client?</p>
+                <a href="{{ url_for('add_client') }}" class="btn btn-outline-success w-100">
+                    <i class="fas fa-plus-circle"></i> Add New Client
+                </a>
+            </div>
+        </div>
+        
+        <!-- Order Process Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-tasks"></i> Order Process
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="process-steps">
+                    <div class="step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Select Client</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Create Order</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Add Samples</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-text">Select Tests</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-text">Enter Results</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-text">Generate Reports</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Help Card -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-question-circle"></i> Help & Tips
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-light">
+                    <h6><i class="fas fa-lightbulb"></i> Getting Started</h6>
+                    <p class="small mb-0">Orders group together multiple samples from the same client for easier management and reporting.</p>
+                </div>
+                
+                <div class="alert alert-light">
+                    <h6><i class="fas fa-clock"></i> Order Numbers</h6>
+                    <p class="small mb-0">Order numbers are automatically generated and unique for tracking purposes.</p>
+                </div>
+                
+                <div class="alert alert-light">
+                    <h6><i class="fas fa-file-alt"></i> Documentation</h6>
+                    <p class="small mb-0">Each sample can generate JSON, CSV, and COA documents for compliance and client sharing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.step.completed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.step:not(.completed) {
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.step.completed .step-number {
+    background-color: #28a745;
+}
+
+.step:not(.completed) .step-number {
+    background-color: #6c757d;
+}
+
+.step-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Form validation
+document.getElementById('orderForm').addEventListener('submit', function(event) {
+    if (!this.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    this.classList.add('was-validated');
+});
+
+// Client selection with enhanced feedback
+document.getElementById('client_id').addEventListener('change', function(e) {
+    const clientId = e.target.value;
+    if (clientId) {
+        // Show selected client info
+        const selectedOption = e.target.options[e.target.selectedIndex];
+        const clientName = selectedOption.text.split(' - ')[0];
+        
+        // You could fetch and display additional client info here
+        console.log('Selected client:', clientName);
+    }
+});
+
+// Auto-focus on client selection
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('client_id').focus();
+});
+
+// Handle client_id from URL if present
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientId = urlParams.get('client_id');
+    if (clientId) {
+        document.getElementById('client_id').value = clientId;
+        // Trigger change event to update UI
+        document.getElementById('client_id').dispatchEvent(new Event('change'));
+    }
+});
+
+// Confirm before leaving if form has been started
+let formStarted = false;
+document.getElementById('client_id').addEventListener('change', function() {
+    formStarted = true;
+});
+
+window.addEventListener('beforeunload', function(e) {
+    if (formStarted && !document.getElementById('orderForm').classList.contains('was-validated')) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

@@ -1,0 +1,5 @@
+LicenseNumber,InventoryExternalIdentifier,LabLicenseNumber,LabTestStatus,TestName,TestDate,TestValue,ExternalIdentifier,CreatedBy,CreatedDate,UpdatedBy,UpdatedDate,Operation,ErrorMessage
+416670,GF41667005537393,3242088918,PASS,Heavy Metal - Arsenic (ug/g),7/11/2025,<0.30,LR.PF.GF41667005537393.001,GGL,7/11/2025,,,INSERT,Invalid InventoryExternalIdentifier
+416670,GF41667005537393,3242088918,PASS,Heavy Metal - Cadmium (ug/g),7/11/2025,<0.30,LR.PF.GF41667005537393.002,GGL,7/11/2025,,,INSERT,Invalid InventoryExternalIdentifier
+416670,GF41667005537393,3242088918,PASS,Heavy Metal - Lead (ug/g),7/11/2025,<0.30,LR.PF.GF41667005537393.003,GGL,7/11/2025,,,INSERT,Invalid InventoryExternalIdentifier
+416670,GF41667005537393,3242088918,PASS,Heavy Metal - Mercury (ug/g),7/11/2025,<0.30,LR.PF.GF41667005537393.004,GGL,7/11/2025,,,INSERT,Invalid InventoryExternalIdentifier

@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block title %}Add Client - Lab Test Ordering System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-user-plus"></i> Add New Client</h1>
+            <div>
+                <a href="{{ url_for('clients') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Clients
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-info-circle"></i> Client Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="clientForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="farm_name" class="form-label">
+                                Farm Name <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-seedling"></i>
+                                </span>
+                                <input type="text" class="form-control" id="farm_name" 
+                                       name="farm_name" required 
+                                       placeholder="Enter farm or business name">
+                            </div>
+                            <div class="invalid-feedback">
+                                Please provide a valid farm name.
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="license_number" class="form-label">
+                                License Number <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-id-card"></i>
+                                </span>
+                                <input type="text" class="form-control" id="license_number" 
+                                       name="license_number" required 
+                                       placeholder="e.g., 416392">
+                            </div>
+                            <div class="form-text">This should be the unique license identifier.</div>
+                            <div class="invalid-feedback">
+                                Please provide a valid license number.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">
+                            Address <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+                            <textarea class="form-control" id="address" name="address" 
+                                      rows="3" required placeholder="Enter complete address"></textarea>
+                        </div>
+                        <div class="invalid-feedback">
+                            Please provide a valid address.
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">
+                                Phone Number <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input type="tel" class="form-control" id="phone" 
+                                       name="phone" required 
+                                       placeholder="(555) 123-4567">
+                            </div>
+                            <div class="form-text">Include area code for contact purposes.</div>
+                            <div class="invalid-feedback">
+                                Please provide a valid phone number.
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">
+                                Email (Optional)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control" id="email" 
+                                       name="email" placeholder="contact@farm.com">
+                            </div>
+                            <div class="form-text">For notifications and updates.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="contact_person" class="form-label">
+                                Contact Person (Optional)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" class="form-control" id="contact_person" 
+                                       name="contact_person" placeholder="John Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="business_type" class="form-label">
+                                Business Type (Optional)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-building"></i>
+                                </span>
+                                <select class="form-select" id="business_type" name="business_type">
+                                    <option value="">Select type...</option>
+                                    <option value="cultivation">Cultivation</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="distribution">Distribution</option>
+                                    <option value="testing">Testing Lab</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('clients') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <div>
+                            <button type="reset" class="btn btn-outline-warning me-2">
+                                <i class="fas fa-undo"></i> Reset Form
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Add Client
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-lightbulb"></i> Quick Tips
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-info-circle"></i> Required Fields</h6>
+                    <p class="mb-0">Farm Name, License Number, Address, and Phone are required fields for client registration.</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle"></i> License Number</h6>
+                    <p class="mb-0">Ensure the license number is accurate as it will be used for regulatory reporting and traceability.</p>
+                </div>
+                
+                <div class="alert alert-success">
+                    <h6><i class="fas fa-check-circle"></i> Best Practices</h6>
+                    <p class="mb-0">Include complete contact information to ensure smooth communication regarding test results and order updates.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-history"></i> Recent Activity
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center">No recent activity to display.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Form validation
+document.getElementById('clientForm').addEventListener('submit', function(event) {
+    if (!this.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    this.classList.add('was-validated');
+});
+
+// Phone number formatting
+document.getElementById('phone').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 0) {
+        if (value.length <= 3) {
+            value = `(${value}`;
+        } else if (value.length <= 6) {
+            value = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+        } else {
+            value = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+        }
+    }
+    e.target.value = value;
+});
+
+// License number formatting (allow only alphanumeric)
+document.getElementById('license_number').addEventListener('input', function(e) {
+    e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+});
+
+// Auto-focus on first field
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('farm_name').focus();
+});
+
+// Confirm before leaving if form has changes
+let formChanged = false;
+document.getElementById('clientForm').addEventListener('change', function() {
+    formChanged = true;
+});
+
+window.addEventListener('beforeunload', function(e) {
+    if (formChanged) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+</script>
+{% endblock %}
+</create-file>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

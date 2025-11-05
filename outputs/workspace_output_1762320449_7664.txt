@@ -1,0 +1,20 @@
+{
+    "document_name": "WCIA Lab Result Schema",
+    "document_schema_version": "1.3.0",
+    "lab_name": "Green Grower Labs",
+    "lab_ubi_license": "603400231",
+    "lab_ccrs_license": "3242088918",
+    "labresult_id": "LR.GO.WA413287INPD0A",
+    "coa": "https://gglabs-j.github.io/2025/september/9.23.2025/growop/GGL-WA413287INPD0A.pdf",
+    "sample": {
+        "id": "WA413287INPD0A",
+        "sample_source_id": ""
+    },
+    "status": "pass",
+    "metric_list": [
+        {
+            "test_id": "018NY6XC00QZD3QNR0VKBCC2T4",
+            "test_type": "cannabinoids",
+            "metrics": [
+                {
+                    "id": "018NY6XC00LM49CV7QP9KM9QH9",

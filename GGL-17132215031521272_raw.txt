@@ -1,0 +1,348 @@
+TESTING SUMMARY
+Certificate of Analysis
+Laboratory license: #0012 | (509) 981-2266 | 124 E. Rowan Spokane, WA
+www.greengrowerlabs.com
+Sample ID:
+ORIGINATION:
+LICENSE:
+ADDRESS:
+SAMPLE NAME:
+TYPE:
+CATEGORY:
+SOURCE INFORMATION
+ANALYTICAL METHODS
+» WATER ACTIVITY: ROTRONIC METER
+» PESTICIDES & MYCOTOXINS: LC-MS / MS
+» MICROBIALS: RT-qPCR & 3M PERIFILM
+» POTENCY: HPLC UV-VIS DETECTOR
+» HEAVY METALS: ICP-MS
+» RESIDUAL SOLVENTS: GC-MS
+This product has been tested by Green Grower
+Labs using validated testing methodologies and
+a quality system as required by state law. Values
+reported relate only to the product tested. Green
+Grower Labs makes no claims as to the efficacy,
+safety or other risks associated with any detected
+or non-detected levels of any compounds
+reported herein. This Certificate shall not be
+reproduced except in full, without the written
+approval of Green Grower Labs.
+Flower samples are separated for the required field of testing,
+then homogenized before testing using liquid nitrogen.
+Numerical values may exhibit minor differences as a result of rounding.
+COMMENT/NOTES:
+Total
+Cannabinoids
+Analyte Mass ( Mg / g)
+Δ9-THC
+THCa
+Total THC
+CBD
+CBDA
+Total CBD
+Mass ( % )
+SAMPLE DATE:
+*Total cannabinoids : Sum of analytes mass (%)
+POTENCY
+DATE RECIEVED:
+QTY RECIEVED(g):
+DATE REPORTED:
+PESTICIDES:
+MYCOTOXINS:
+GGL Page 1 of 2
+Analyte MASS (PPM)
+LIMIT (PPM) Analyte LIMIT (PPM) Mass (PPM)
+Propane
+Butanes
+Cyclohexane
+Methanol
+Pentanes
+Acetone
+Isopropanol
+Dichloromethane
+Hexanes
+Benzene
+Ethyl-Acetate
+Chloroform
+Heptane
+Toluene
+Xylenes
+Ethanol
+5000
+5000
+3880
+3000
+5000
+5000
+5000
+600
+290
+2
+5000
+2
+5000
+890
+2200
+5000
+RESIDUAL RESULTS
+SUBX
+412111
+1419 Whitehorn St., Ferndale, WA
+98248
+Apples & Bananas
+Hydrocarbon Concentrate
+EndProduct
+10/30/2025
+3
+11/2/2025
+10/30/2025
+61
+16
+75
+0.87
+0.2
+1.05
+78
+610
+160.00
+750
+8.70
+2.00
+10.45
+17132215031521272
+PASS
+PASS
+< 304
+< 152
+< 304
+< 304
+< 101
+< 304
+< 304
+< 304
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+< 61
+< 1.5
+< 304
+< 1.5
+< 34
+< 304
+< 76
+< 304
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+Certificate of Analysis
+Laboratory license: #0012 | (509) 981-2266 | 124 E. Rowan Spokane, WA
+www.greengrowerlabs.com
+Sample ID:
+GGL Page 2 of 2
+GGL Page 2 of 2
+Total Abamectine 0.5
+Acephate 0.4
+Acequinocyl 2.0
+Acetamiprid 0.2
+Aldicarb 0.40
+Azoxystrobin 0.20
+Bifenazate 0.20
+Bifenthrin 0.20
+Boscalid 0.40
+Carbaryl 0.20
+Carbofuran 0.20
+Chlorantraniliprole 0.20
+Chlorfenapyr 1.0
+Chlorpyrifos 0.20
+Clofentezine 0.20
+Cyfluthrin 1.0
+Cypermethrin 1.0
+Daminozide 1.0
+DDVP (Dichlorvos) 0.10
+Diazinon 0.20
+Dimethoate 0.20
+Ethoprophos 0.20
+Etofenprox 0.40
+Etoxazole 0.20
+Fenoxycarb 0.20
+Fenpyroximate 0.40
+Fipronil 0.40
+Flonicamid 1.0
+Fludioxonil 0.40
+Hexythiazox 1.0
+Imazalil 0.20
+Imidacloprid 0.40
+Kresoxim-methyl 0.40
+Analyte Limit(PPM) MASS (PPM) Limit(PPM) MASS (PPM)
+Malathion 0.20
+Metalaxyl 0.20
+Methiocarb 0.20
+Methomyl 0.40
+Methyl parathion 0.20
+MGK-264 0.20
+Myclobutanil 0.20
+Naled 0.50
+Oxamyl 1.0
+Paclobutrazol 0.40
+Permethrins a 0.20
+Phosmet 0.20
+Piperonyl butoxide
+Prallethrin 0.20
+Propiconazole 0.40
+Propoxur 0.20
+Pyrethrins b 1.0
+Pyridaben 0.20
+Spinosad c 0.20
+Spiromesifen 0.20
+Spirotetramat 0.20
+Spiroxamine 0.40
+Tebuconazole 0.40
+Thiacloprid 0.20
+Thiamethoxam 0.20
+Trifloxystrobin 0.20
+If a sample result shows a pesticide as detected and a numerical result as less than (example <0.02
+ppm), this indicates the pesticide was detected, but not at a level that can be accurately measured.
+ND = Not Detected
+a Sum of Isomers: cis-Permethrin & trans-Permethrin
+b Sum of Isomers: Pyrethrin I & Pyrethrin II
+c Sum of Isomers: Spinosyn A & Spinosyn D
+d Sum of Aflatoxin ( B1, B2, G1, G2 )
+e Sum of Abamectin ( B1a, B1b )
+Limit(PPM) MASS (PPM)
+Total Aflatoxins 20 ppb
+Ochratoxin A 20 ppb
+0.20
+PESTICIDES & MYCOTOXINS
+17132215031521272
+< 0.38
+< 0.30
+< 1.5
+< 0.15
+< 0.30
+< 0.15
+< 0.15
+< 0.15
+< 0.30
+< 0.15
+< 0.15
+< 0.15
+< 0.75
+< 0.15
+< 0.15
+< 0.75
+< 0.75
+< 0.75
+< 0.075
+< 0.15
+< 0.15
+< 0.15
+< 0.30
+< 0.15
+< 0.15
+< 0.30
+< 0.30
+< 0.75
+< 0.30
+< 0.75
+< 0.15
+< 0.30
+< 0.30
+< 0.15
+< 0.15
+< 0.15
+< 0.30
+< 0.15
+< 0.15
+< 0.15
+< 0.38
+< 0.75
+< 0.30
+< 0.15
+< 0.15
+< 1.5
+< 0.15
+< 0.30
+< 0.15
+< 0.75
+< 0.15
+< 0.15
+< 0.15
+< 0.15
+< 0.30
+< 0.30
+< 0.15
+< 0.15
+< 0.15
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+< 15 ND
+ND
+< 15
+

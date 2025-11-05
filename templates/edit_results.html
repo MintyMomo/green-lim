@@ -1,0 +1,389 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Results - {{ sample.sample_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1><i class="fas fa-edit"></i> Edit Test Results</h1>
+                <p class="text-muted mb-0">Sample: {{ sample.sample_name }} ({{ sample.sample_id }})</p>
+            </div>
+            <div>
+                <a href="{{ url_for('edit_order', order_id=sample.order.id) }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Order
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sample Info Card -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <strong>Sample Name:</strong><br>
+                        {{ sample.sample_name }}
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Sample ID:</strong><br>
+                        <code>{{ sample.sample_id }}</code>
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Type:</strong><br>
+                        <span class="badge bg-info">{{ sample.sample_type }}</span>
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Date:</strong><br>
+                        {{ sample.sample_date.strftime('%m/%d/%Y') }}
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Client:</strong><br>
+                        {{ sample.order.client.farm_name }}
+                    </div>
+                    <div class="col-md-2">
+                        <strong>License:</strong><br>
+                        <span class="badge bg-secondary">{{ sample.order.client.license_number }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="POST" id="resultsForm">
+    <div class="row">
+        <div class="col-lg-8">
+            {% set results_by_type = {} %}
+            {% for result in sample.test_results %}
+                {% if result.test_type not in results_by_type %}
+                    {% set _ = results_by_type.update({result.test_type: []}) %}
+                {% endif %}
+                {% set _ = results_by_type[result.test_type].append(result) %}
+            {% endfor %}
+            
+            {% for test_type, results in results_by_type.items() %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-flask"></i> {{ test_type.title() }}
+                        <span class="badge bg-primary float-end">{{ results|length }} tests</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Test Name</th>
+                                    <th>Unit</th>
+                                    <th>LOQ Value</th>
+                                    <th>Test Value</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in results %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ result.test_name }}</strong>
+                                        <br>
+                                        <small class="text-muted">ID: {{ result.id }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark">{{ result.unit or 'N/A' }}</span>
+                                    </td>
+                                    <td>
+                                        <code>&lt;{{ result.loq_value or '0.1' }}</code>
+                                    </td>
+                                    <td>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   id="value_{{ result.id }}" 
+                                                   name="value_{{ result.id }}" 
+                                                   placeholder="Enter value or leave blank for &lt;LOQ"
+                                                   value="{{ result.test_value.replace('<', '') if result.test_value and not result.test_value.startswith('<') else '' }}">
+                                            <span class="input-group-text">{{ result.unit or '' }}</span>
+                                        </div>
+                                        {% if result.test_value and result.test_value.startswith('<') %}
+                                            <small class="form-text text-muted">Current: {{ result.test_value }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm" 
+                                                id="status_{{ result.id }}" 
+                                                name="status_{{ result.id }}">
+                                            <option value="PASS" {% if result.test_status == 'PASS' %}selected{% endif %}>PASS</option>
+                                            <option value="FAIL" {% if result.test_status == 'FAIL' %}selected{% endif %}>FAIL</option>
+                                            <option value="RETEST" {% if result.test_status == 'RETEST' %}selected{% endif %}>RETEST</option>
+                                            <option value="PENDING" {% if result.test_status == 'PENDING' %}selected{% endif %}>PENDING</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Batch Operations -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-magic"></i> Batch Operations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">Set All Values to:</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="batchValue" placeholder="e.g., <0.1">
+                                <button class="btn btn-outline-secondary" type="button" onclick="setAllValues()">
+                                    Apply to All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Set All Status to:</label>
+                            <div class="input-group">
+                                <select class="form-select" id="batchStatus">
+                                    <option value="">Select status...</option>
+                                    <option value="PASS">PASS</option>
+                                    <option value="FAIL">FAIL</option>
+                                    <option value="RETEST">RETEST</option>
+                                    <option value="PENDING">PENDING</option>
+                                </select>
+                                <button class="btn btn-outline-secondary" type="button" onclick="setAllStatus()">
+                                    Apply to All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Quick Actions:</label>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-info btn-sm" type="button" onclick="setAllBelowLOQ()">
+                                    <i class="fas fa-less-than"></i> Set All Below LOQ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Summary Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-chart-pie"></i> Results Summary
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div id="resultsSummary">
+                        {% set total_tests = sample.test_results|length %}
+                        {% set completed_tests = sample.test_results|selectattr('test_value')|list|length %}
+                        {% set pass_tests = sample.test_results|selectattr('test_status', 'equalto', 'PASS')|list|length %}
+                        {% set fail_tests = sample.test_results|selectattr('test_status', 'equalto', 'FAIL')|list|length %}
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Completion:</span>
+                                <strong>{{ completed_tests }}/{{ total_tests }}</strong>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: {{ (completed_tests / total_tests * 100) if total_tests > 0 else 0 }}%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <span class="badge bg-success me-1">PASS: {{ pass_tests }}</span>
+                            <span class="badge bg-danger me-1">FAIL: {{ fail_tests }}</span>
+                            <span class="badge bg-warning">PENDING: {{ total_tests - completed_tests }}</span>
+                        </div>
+                        
+                        {% if completed_tests == total_tests %}
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i> All tests completed!
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                <i class="fas fa-clock"></i> {{ total_tests - completed_tests }} tests remaining
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Validation Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-check-double"></i> Validation Rules
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-light">
+                        <h6><i class="fas fa-info-circle"></i> Value Guidelines</h6>
+                        <ul class="small mb-0">
+                            <li>Leave value blank to auto-populate "&lt;LOQ"</li>
+                            <li>Numeric values will be recorded as-is</li>
+                            <li>Text values are not recommended</li>
+                            <li>Units are automatically applied</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="alert alert-light">
+                        <h6><i class="fas fa-shield-alt"></i> Status Guidelines</h6>
+                        <ul class="small mb-0">
+                            <li><strong>PASS:</strong> Test meets requirements</li>
+                            <li><strong>FAIL:</strong> Test exceeds limits</li>
+                            <li><strong>RETEST:</strong> Needs retesting</li>
+                            <li><strong>PENDING:</strong> Awaiting results</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Export Preview -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-download"></i> Export Preview
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted">After saving, you can export:</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary btn-sm" type="button" disabled>
+                            <i class="fas fa-file-code"></i> JSON Document
+                        </button>
+                        <button class="btn btn-outline-success btn-sm" type="button" disabled>
+                            <i class="fas fa-file-csv"></i> CSV for State
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm" type="button" disabled>
+                            <i class="fas fa-file-pdf"></i> COA Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <a href="{{ url_for('edit_order', order_id=sample.order.id) }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                    <button type="button" class="btn btn-outline-warning me-2" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Reset Changes
+                    </button>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save"></i> Save Results
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Batch operations
+function setAllValues() {
+    const batchValue = document.getElementById('batchValue').value;
+    if (!batchValue) {
+        alert('Please enter a value to apply');
+        return;
+    }
+    
+    document.querySelectorAll('input[id^="value_"]').forEach(input => {
+        input.value = batchValue;
+    });
+}
+
+function setAllStatus() {
+    const batchStatus = document.getElementById('batchStatus').value;
+    if (!batchStatus) {
+        alert('Please select a status to apply');
+        return;
+    }
+    
+    document.querySelectorAll('select[id^="status_"]').forEach(select => {
+        select.value = batchStatus;
+    });
+}
+
+function setAllBelowLOQ() {
+    document.querySelectorAll('input[id^="value_"]').forEach(input => {
+        input.value = '';
+    });
+    
+    document.querySelectorAll('select[id^="status_"]').forEach(select => {
+        select.value = 'PASS';
+    });
+}
+
+function resetForm() {
+    if (confirm('Are you sure you want to reset all changes?')) {
+        document.getElementById('resultsForm').reset();
+    }
+}
+
+// Auto-save functionality
+let autoSaveTimer;
+function startAutoSave() {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(function() {
+        // You could implement auto-save here
+        console.log('Auto-save triggered');
+    }, 30000); // 30 seconds
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Add change listeners to all inputs
+    document.querySelectorAll('input, select').forEach(element => {
+        element.addEventListener('change', startAutoSave);
+    });
+    
+    // Form validation
+    document.getElementById('resultsForm').addEventListener('submit', function(event) {
+        // Show loading state
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        submitBtn.disabled = true;
+        
+        // Validate that at least one value is changed
+        let hasChanges = false;
+        document.querySelectorAll('input[id^="value_"]').forEach(input => {
+            if (input.value.trim()) {
+                hasChanges = true;
+            }
+        });
+        
+        if (!hasChanges) {
+            event.preventDefault();
+            if (confirm('No values entered. All tests will be set to "<LOQ". Continue?')) {
+                this.submit();
+            } else {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

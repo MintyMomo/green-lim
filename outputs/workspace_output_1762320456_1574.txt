@@ -1,0 +1,12 @@
+Name: d9-THC
+Unit: None
+LOQ: None
+---
+Name: THCA
+Unit: None
+LOQ: None
+---
+Name: total-thc
+Unit: None
+LOQ: None
+---

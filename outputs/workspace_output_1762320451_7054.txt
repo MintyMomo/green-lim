@@ -1,0 +1,3 @@
+Keys: ['document_name', 'document_schema_version', 'lab_name', 'lab_ubi_license', 'lab_ccrs_license', 'labresult_id', 'coa', 'sample', 'status', 'metric_list']
+Metric list length: 6
+Sample info: {'id': 'WA413287INPD0A', 'sample_source_id': ''}

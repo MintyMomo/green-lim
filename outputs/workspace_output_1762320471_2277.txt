@@ -1,0 +1,20 @@
+           SOURCE INFORMATION
+ ORIGINATION:                         SUBX                                                       Certificate of Analysis
+ LICENSE:                         412111                                               Laboratory license: #0012 | (509) 981-2266 | 124 E. Rowan Spokane, WA
+ ADDRESS:     1419 Whitehorn St., Ferndale, WA
+                                        98248                                                                  www.greengrowerlabs.com
+ SAMPLE NAME: Apples & Bananas
+ TYPE: Hydrocarbon Concentrate                                                 Sample ID:        17132215031521272
+ CATEGORY:          EndProduct
+ SAMPLE DATE:                                10/30/2025
+
+               TESTING SUMMARY                                             POTENCY
+ DATE RECIEVED:                             10/30/2025
+ QTY RECIEVED(g):                                                     3
+                                                                                                                    Analyte                  Mass ( % )              Mass ( Mg / g)
+ DATE REPORTED:                                11/2/2025
+                                                                                                                Δ9-THC                                  61                      610
+ PESTICIDES:                                                  PASS
+                                                                                                                THCa                                    16                160.00
+ MYCOTOXINS:                                                  PASS
+                                                                                                                Total THC                               75                      750

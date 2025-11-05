@@ -1,0 +1,35 @@
+# Lab Test Ordering Web Application
+
+## Planning & Analysis
+- [x] Examine uploaded CSV files to understand the data structure
+- [x] Analyze the All Panels JSON to understand test configurations
+- [x] Review COA PDF examples to understand certificate format
+- [x] Design application architecture and data flow
+
+## Backend Development
+- [x] Set up Flask web application with authentication
+- [x] Create database models for clients, orders, samples, and tests
+- [x] Implement user authentication and session management
+- [x] Create client management system (CRUD operations)
+- [ ] Develop test selection and order creation functionality
+- [ ] Implement sample data management with auto-form generation
+- [ ] Create JSON export functionality for samples
+- [ ] Develop CSV export with state traceability format
+- [ ] Generate COA PDFs dynamically
+- [ ] Create shareable HTTPS links for COA and JSON files
+
+## Frontend Development
+- [x] Design responsive UI with Bootstrap
+- [x] Create login and registration pages
+- [x] Build client management interface
+- [ ] Develop order creation workflow with dynamic forms
+- [ ] Implement test selection interface
+- [ ] Create order management dashboard
+- [ ] Build download functionality interface
+- [ ] Add COA preview and sharing features
+
+## Testing & Deployment
+- [ ] Test all functionality end-to-end
+- [ ] Verify CSV export format matches requirements
+- [ ] Test COA generation and sharing links
+- [ ] Deploy application with HTTPS support

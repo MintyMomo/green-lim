@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}Select Tests - {{ sample.sample_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1><i class="fas fa-clipboard-check"></i> Select Test Panels</h1>
+                <p class="text-muted mb-0">Sample: {{ sample.sample_name }} ({{ sample.sample_id }})</p>
+            </div>
+            <div>
+                <a href="{{ url_for('edit_order', order_id=sample.order.id) }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Order
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sample Info Card -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Sample Name:</strong><br>
+                        {{ sample.sample_name }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Sample ID:</strong><br>
+                        <code>{{ sample.sample_id }}</code>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Type:</strong><br>
+                        <span class="badge bg-info">{{ sample.sample_type }}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Date:</strong><br>
+                        {{ sample.sample_date.strftime('%m/%d/%Y') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="POST" id="testSelectionForm">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-list-check"></i> Available Test Panels
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for panel in test_panels %}
+                    <div class="test-panel-card mb-4 p-3 border rounded">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" 
+                                   value="{{ panel.test_type }}" 
+                                   id="panel_{{ loop.index }}" 
+                                   name="test_panels"
+                                   {% if panel.test_type in sample.test_results|map(attribute='test_type')|list %}checked{% endif %}>
+                            <label class="form-check-label" for="panel_{{ loop.index }}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ panel.test_type.title() }}</h6>
+                                        <p class="text-muted mb-0">{{ panel.metrics|length }} individual tests</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-primary">{{ panel.metrics|length }}</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Tests Included:</h6>
+                                    <ul class="list-unstyled">
+                                        {% for metric in panel.metrics[:10] %}
+                                        <li>
+                                            <small>
+                                                <i class="fas fa-flask text-primary"></i> {{ metric.name }}
+                                                {% if metric.uom %}<span class="text-muted">({{ metric.uom }})</span>{% endif %}
+                                            </small>
+                                        </li>
+                                        {% endfor %}
+                                        {% if panel.metrics|length > 10 %}
+                                        <li>
+                                            <small class="text-muted">... and {{ panel.metrics|length - 10 }} more tests</small>
+                                        </li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Typical LOQ Values:</h6>
+                                    <ul class="list-unstyled">
+                                        {% set loq_values = {
+                                            'cannabinoids': '<0.1 mg/g',
+                                            'microbial assay': '<100 CFU/g',
+                                            'mycotoxin assay': '<0.5 ug/g',
+                                            'solvent': '<0.5 ppm',
+                                            'pesticide assay': '<0.01 ug/g',
+                                            'heavy metal assay': '<0.30 ug/g'
+                                        } %}
+                                        {% for loq_name, loq_value in loq_values.items() %}
+                                            {% if loq_name == panel.test_type %}
+                                                <li>
+                                                    <small>
+                                                        <i class="fas fa-chart-line text-warning"></i> 
+                                                        Default LOQ: {{ loq_value }}
+                                                    </small>
+                                                </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <li>
+                                            <small>
+                                                <i class="fas fa-info-circle text-info"></i> 
+                                                Values below LOQ will be auto-populated
+                                            </small>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Summary Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-info-circle"></i> Selection Summary
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div id="selectionSummary">
+                        <p class="text-muted">Select test panels to see summary...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Select Buttons -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-magic"></i> Quick Select
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-primary" onclick="selectAllCannabinoids()">
+                            <i class="fas fa-cannabis"></i> Cannabinoids Only
+                        </button>
+                        <button type="button" class="btn btn-outline-info" onclick="selectAllRequired()">
+                            <i class="fas fa-shield-alt"></i> Required Tests Only
+                        </button>
+                        <button type="button" class="btn btn-outline-success" onclick="selectAllPanels()">
+                            <i class="fas fa-check-double"></i> Select All Panels
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="clearAllSelections()">
+                            <i class="fas fa-times"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Help Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-question-circle"></i> Help
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-light">
+                        <h6><i class="fas fa-lightbulb"></i> LOQ Values</h6>
+                        <p class="small mb-0">Results below the Limit of Quantification (LOQ) will be automatically reported as "&lt;LOQ value" unless specific values are entered.</p>
+                    </div>
+                    
+                    <div class="alert alert-light">
+                        <h6><i class="fas fa-file-export"></i> Export Options</h6>
+                        <p class="small mb-0">After selecting tests, you can generate JSON, CSV, and COA documents for compliance and client sharing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('edit_order', order_id=sample.order.id) }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save"></i> Save Test Selection
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Update selection summary
+function updateSummary() {
+    const checkboxes = document.querySelectorAll('input[name="test_panels"]:checked');
+    const summaryDiv = document.getElementById('selectionSummary');
+    
+    if (checkboxes.length === 0) {
+        summaryDiv.innerHTML = '<p class="text-muted">Select test panels to see summary...</p>';
+        return;
+    }
+    
+    let totalTests = 0;
+    let selectedPanels = [];
+    
+    checkboxes.forEach(checkbox => {
+        const label = checkbox.nextElementSibling;
+        const panelName = label.querySelector('h6').textContent;
+        const testCount = parseInt(label.querySelector('.badge').textContent);
+        
+        selectedPanels.push(panelName);
+        totalTests += testCount;
+    });
+    
+    summaryDiv.innerHTML = `
+        <div class="alert alert-success">
+            <h6><i class="fas fa-check-circle"></i> Selected Panels</h6>
+            <ul class="mb-2">
+                ${selectedPanels.map(panel => `<li>${panel}</li>`).join('')}
+            </ul>
+            <hr>
+            <p class="mb-0"><strong>Total Tests:</strong> ${totalTests}</p>
+        </div>
+    `;
+}
+
+// Quick select functions
+function selectAllCannabinoids() {
+    // Uncheck all first
+    document.querySelectorAll('input[name="test_panels"]').forEach(cb => cb.checked = false);
+    
+    // Check only cannabinoids
+    document.querySelectorAll('input[name="test_panels"]').forEach(cb => {
+        if (cb.value.toLowerCase().includes('cannabinoid')) {
+            cb.checked = true;
+        }
+    });
+    updateSummary();
+}
+
+function selectAllRequired() {
+    // Uncheck all first
+    document.querySelectorAll('input[name="test_panels"]').forEach(cb => cb.checked = false);
+    
+    // Check required panels (potency, heavy metals, pesticides)
+    const required = ['cannabinoids', 'heavy metal assay', 'pesticide assay'];
+    document.querySelectorAll('input[name="test_panels"]').forEach(cb => {
+        if (required.includes(cb.value.toLowerCase()) || 
+            cb.value.toLowerCase().includes('cannabinoid') ||
+            cb.value.toLowerCase().includes('heavy metal') ||
+            cb.value.toLowerCase().includes('pesticide')) {
+            cb.checked = true;
+        }
+    });
+    updateSummary();
+}
+
+function selectAllPanels() {
+    document.querySelectorAll('input[name="test_panels"]').forEach(cb => cb.checked = true);
+    updateSummary();
+}
+
+function clearAllSelections() {
+    document.querySelectorAll('input[name="test_panels"]').forEach(cb => cb.checked = false);
+    updateSummary();
+}
+
+// Add event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[name="test_panels"]').forEach(checkbox => {
+        checkbox.addEventListener('change', updateSummary);
+    });
+    
+    // Initialize summary
+    updateSummary();
+});
+
+// Form validation
+document.getElementById('testSelectionForm').addEventListener('submit', function(event) {
+    const checkedBoxes = document.querySelectorAll('input[name="test_panels"]:checked');
+    
+    if (checkedBoxes.length === 0) {
+        event.preventDefault();
+        alert('Please select at least one test panel.');
+        return false;
+    }
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    submitBtn.disabled = true;
+});
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

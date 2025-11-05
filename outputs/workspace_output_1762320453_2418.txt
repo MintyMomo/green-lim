@@ -1,0 +1,3 @@
+Test type: cannabinoids Metrics: 7
+Test type: microbial assay Metrics: 3
+Test type: mycotoxin assay Metrics: 2
